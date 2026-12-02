@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace biblioteca.Models
+﻿namespace biblioteca.Models
 {
-    public class Leitores
+    public class Leitor
     {
         public int Id { get; set; }
-        public int  Matriula{ get; set; }
-        public string Nome { get; set; }
-        public string Telefone { get; set; }
-        public string Curso { get; set; }
+        public string Matricula { get; set; } = "";
+        public string Nome { get; set; } = "";
+        public string Telefone { get; set; } = "";
+        public string Curso { get; set; } = "";
     }
 }

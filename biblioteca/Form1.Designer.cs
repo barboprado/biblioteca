@@ -47,7 +47,6 @@
             label2.TabIndex = 16;
             label2.Text = "Autores: Enzo Prado Barbosa - Gustavo Alves Soares";
             label2.TextAlign = ContentAlignment.MiddleCenter;
-            label2.Click += label2_Click;
             // 
             // btListarEmprestimos
             // 
@@ -56,7 +55,7 @@
             btListarEmprestimos.Name = "btListarEmprestimos";
             btListarEmprestimos.Size = new Size(152, 39);
             btListarEmprestimos.TabIndex = 15;
-            btListarEmprestimos.Text = "Listar Emprestimos";
+            btListarEmprestimos.Text = "Listar Empréstimos";
             btListarEmprestimos.UseVisualStyleBackColor = true;
             btListarEmprestimos.Click += btListarEmprestimos_Click_1;
             // 
@@ -100,7 +99,7 @@
             btEmprestimo.Name = "btEmprestimo";
             btEmprestimo.Size = new Size(152, 39);
             btEmprestimo.TabIndex = 11;
-            btEmprestimo.Text = "Cadastrar Emprestimo";
+            btEmprestimo.Text = "Registrar Empréstimo";
             btEmprestimo.UseVisualStyleBackColor = true;
             btEmprestimo.Click += btEmprestimo_Click;
             // 
@@ -122,7 +121,7 @@
             label1.Name = "label1";
             label1.Size = new Size(679, 36);
             label1.TabIndex = 9;
-            label1.Text = "Menu Prinipal - Biblioteca";
+            label1.Text = "Menu Principal - Biblioteca";
             label1.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // Form1
@@ -141,7 +140,6 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "Form1";
             Text = "Form1";
-            Load += Form1_Load;
             ResumeLayout(false);
         }
 

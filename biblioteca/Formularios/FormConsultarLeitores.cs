@@ -1,12 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using biblioteca.contexto;
-using biblioteca.Models;
+﻿using biblioteca.Contexto;
 
 namespace biblioteca.Formularios
 {
@@ -16,7 +8,7 @@ namespace biblioteca.Formularios
         {
             InitializeComponent();
             cbLeitor.DisplayMember = "Nome";
-            cbLeitor.DataSource=ContextoBD.leitores.ToList();
+            cbLeitor.DataSource = ContextoBD.leitores.ToList();
             cbLeitor.SelectedIndex = -1;
         }
 
@@ -27,10 +19,10 @@ namespace biblioteca.Formularios
             {
                 var leitor = ContextoBD.leitores[verifLeitor];
                 txtNome.Text = leitor.Nome;
-                txtMatricula.Text = leitor.Matriula.ToString();
+                txtMatricula.Text = leitor.Matricula;
                 txtCurso.Text = leitor.Curso;
                 txtTelefone.Text = leitor.Telefone;
-                txtQtdEmprestimos.Text = ContextoBD.emprestimos.Count(x => x.Matricula == leitor.Matriula).ToString();
+                txtQtdEmprestimos.Text = ContextoBD.emprestimos.Count(x => x.Matricula == leitor.Matricula).ToString();
             }
             else
             {
@@ -40,6 +32,11 @@ namespace biblioteca.Formularios
                 txtTelefone.Clear();
                 txtQtdEmprestimos.Clear();
             }
+        }
+
+        private void FormConsultarLeitores_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

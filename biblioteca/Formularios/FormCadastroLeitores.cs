@@ -1,12 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿using biblioteca.Contexto;
 using biblioteca.Models;
-using biblioteca.contexto;
 
 namespace biblioteca.Formularios
 {
@@ -19,29 +12,31 @@ namespace biblioteca.Formularios
 
         private void btSalvar_Click(object sender, EventArgs e)
         {
-            Leitores leitor = new Leitores();
+            string matricula = txtMatricula.Text.Trim();
+            if (ContextoBD.leitores.Any(x => x.Matricula == matricula))
+            {
+                MessageBox.Show("Matrícula repetida!", "ADS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
-            leitor.Nome = txtNome.Text;
-            leitor.Curso = txtCurso.Text;
-            leitor.Matriula = Convert.ToInt32(txtMatricula.Text);
-            leitor.Telefone = txtTelefone.Text;
+            }
+            else
+            {
+                Leitor leitor = new Leitor();
 
-            ContextoBD.leitores.Add(leitor);
+                leitor.Nome = txtNome.Text;
+                leitor.Curso = txtCurso.Text;
+                leitor.Matricula = matricula;
+                leitor.Telefone = txtTelefone.Text;
 
-            MessageBox.Show("Leitor salvo com sucesso", "ADS", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ContextoBD.leitores.Add(leitor);
 
-            txtNome.Select();
-            txtCurso.Clear();
-            txtNome.Clear();
-            txtMatricula.Clear();
-            txtTelefone.Clear();
+                MessageBox.Show("Leitor salvo com sucesso", "ADS", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-
-
-        }
-
-        private void FormCadastroLeitores_Load(object sender, EventArgs e)
-        {
+                txtNome.Select();
+                txtCurso.Clear();
+                txtNome.Clear();
+                txtMatricula.Clear();
+                txtTelefone.Clear();
+            }
 
         }
 

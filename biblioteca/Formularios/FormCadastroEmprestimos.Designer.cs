@@ -69,6 +69,7 @@
             txtAutor.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtAutor.Location = new Point(811, 100);
             txtAutor.Name = "txtAutor";
+            txtAutor.ReadOnly = true;
             txtAutor.Size = new Size(266, 38);
             txtAutor.TabIndex = 41;
             // 
@@ -80,13 +81,14 @@
             label5.Name = "label5";
             label5.Size = new Size(77, 31);
             label5.TabIndex = 40;
-            label5.Text = "Titulo:";
+            label5.Text = "Título:";
             // 
             // txtTitulo
             // 
             txtTitulo.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtTitulo.Location = new Point(408, 100);
             txtTitulo.Name = "txtTitulo";
+            txtTitulo.ReadOnly = true;
             txtTitulo.Size = new Size(389, 38);
             txtTitulo.TabIndex = 39;
             // 
@@ -118,13 +120,14 @@
             label4.Name = "label4";
             label4.Size = new Size(93, 31);
             label4.TabIndex = 36;
-            label4.Text = "Genero:";
+            label4.Text = "Gênero:";
             // 
             // txtGenero
             // 
             txtGenero.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtGenero.Location = new Point(11, 185);
             txtGenero.Name = "txtGenero";
+            txtGenero.ReadOnly = true;
             txtGenero.Size = new Size(249, 38);
             txtGenero.TabIndex = 35;
             // 
@@ -145,12 +148,13 @@
             label1.Name = "label1";
             label1.Size = new Size(1066, 48);
             label1.TabIndex = 32;
-            label1.Text = "Cadastrar Emprestimo";
+            label1.Text = "Registrar Empréstimo";
             label1.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // cbLeitor
             // 
             cbLeitor.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbLeitor.DropDownStyle = ComboBoxStyle.DropDownList;
             cbLeitor.FormattingEnabled = true;
             cbLeitor.Location = new Point(574, 184);
             cbLeitor.Name = "cbLeitor";
@@ -161,6 +165,7 @@
             // cbLivro
             // 
             cbLivro.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbLivro.DropDownStyle = ComboBoxStyle.DropDownList;
             cbLivro.FormattingEnabled = true;
             cbLivro.Location = new Point(11, 100);
             cbLivro.Name = "cbLivro";
@@ -186,13 +191,14 @@
             label7.Name = "label7";
             label7.Size = new Size(254, 31);
             label7.TabIndex = 47;
-            label7.Text = "Exemplares Disponiveis";
+            label7.Text = "Exemplares disponíveis:";
             // 
             // txtQntDisponivel
             // 
             txtQntDisponivel.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtQntDisponivel.Location = new Point(289, 185);
             txtQntDisponivel.Name = "txtQntDisponivel";
+            txtQntDisponivel.ReadOnly = true;
             txtQntDisponivel.Size = new Size(266, 38);
             txtQntDisponivel.TabIndex = 46;
             // 
@@ -204,13 +210,14 @@
             label8.Name = "label8";
             label8.Size = new Size(213, 31);
             label8.TabIndex = 49;
-            label8.Text = "Matricula do Leitor:";
+            label8.Text = "Matrícula do leitor:";
             // 
             // txtMatricula
             // 
             txtMatricula.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtMatricula.Location = new Point(11, 265);
             txtMatricula.Name = "txtMatricula";
+            txtMatricula.ReadOnly = true;
             txtMatricula.Size = new Size(249, 38);
             txtMatricula.TabIndex = 48;
             // 
@@ -222,13 +229,14 @@
             label9.Name = "label9";
             label9.Size = new Size(229, 31);
             label9.TabIndex = 51;
-            label9.Text = "Data do Emprestimo:";
+            label9.Text = "Data do empréstimo:";
             // 
             // txtDataEmpr
             // 
             txtDataEmpr.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtDataEmpr.Location = new Point(289, 265);
             txtDataEmpr.Name = "txtDataEmpr";
+            txtDataEmpr.ReadOnly = true;
             txtDataEmpr.Size = new Size(266, 38);
             txtDataEmpr.TabIndex = 50;
             // 
@@ -256,6 +264,7 @@
             txtDataDevolPrevist.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtDataDevolPrevist.Location = new Point(574, 265);
             txtDataDevolPrevist.Name = "txtDataDevolPrevist";
+            txtDataDevolPrevist.ReadOnly = true;
             txtDataDevolPrevist.Size = new Size(266, 38);
             txtDataDevolPrevist.TabIndex = 55;
             // 

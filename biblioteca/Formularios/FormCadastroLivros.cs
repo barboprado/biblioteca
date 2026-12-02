@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using biblioteca.contexto;
+﻿using biblioteca.Contexto;
 
 namespace biblioteca.Formularios
 {
@@ -38,11 +31,6 @@ namespace biblioteca.Formularios
             txtGenero.Clear();
             txtQtdDisponivel.Clear();
             txtTitulo.Clear();
-        }
-
-        private void FormCadastroLivros_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

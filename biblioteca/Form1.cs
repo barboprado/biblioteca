@@ -1,4 +1,4 @@
-using biblioteca.contexto;
+using biblioteca.Contexto;
 using biblioteca.Formularios;
 
 namespace biblioteca
@@ -8,11 +8,6 @@ namespace biblioteca
         public Form1()
         {
             InitializeComponent();
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
         }
 
         private void btCadastrar_Click(object sender, EventArgs e)
@@ -31,7 +26,7 @@ namespace biblioteca
         {
             if (ContextoBD.livros.Count == 0 || ContextoBD.leitores.Count == 0)
             {
-                MessageBox.Show("Não existe livro/Leitor cadastrado", "", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Não existe livro/leitor cadastrado", "", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             else
@@ -58,11 +53,6 @@ namespace biblioteca
         {
             FormListarEmprestimos form = new FormListarEmprestimos();
             form.ShowDialog();
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

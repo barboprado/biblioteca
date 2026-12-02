@@ -68,7 +68,7 @@
             label2.Name = "label2";
             label2.Size = new Size(64, 25);
             label2.TabIndex = 12;
-            label2.Text = "Titulo:";
+            label2.Text = "Título:";
             // 
             // label3
             // 
@@ -97,7 +97,7 @@
             label4.Name = "label4";
             label4.Size = new Size(205, 25);
             label4.TabIndex = 16;
-            label4.Text = "Exemplares Diponiveis:";
+            label4.Text = "Exemplares disponíveis:";
             // 
             // txtQtdDisponivel
             // 
@@ -138,7 +138,7 @@
             label5.Name = "label5";
             label5.Size = new Size(78, 25);
             label5.TabIndex = 20;
-            label5.Text = "Genêro:";
+            label5.Text = "Gênero:";
             // 
             // txtGenero
             // 
@@ -168,7 +168,6 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "FormCadastroLivros";
             Text = "CadastroLivros";
-            Load += FormCadastroLivros_Load;
             ResumeLayout(false);
             PerformLayout();
         }

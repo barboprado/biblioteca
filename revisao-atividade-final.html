@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão · Sistema de Biblioteca</title>
+<style>
+  :root{
+    --bg:#f4f6f4; --card:#fff; --ink:#1f2a24; --muted:#5b6b62; --line:#dde5df;
+    --green:#2e6b4c; --ok:#2e7d4f; --okbg:#e3f3e9; --warn:#9a6400; --warnbg:#fdf3dc;
+    --bad:#b3261e; --badbg:#fde7e5; --code:#eef2ef;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141916; --card:#1c231f; --ink:#e4ece7; --muted:#9db0a5; --line:#2c3731;
+      --green:#7cc29b; --ok:#7cc29b; --okbg:#1d3326; --warn:#e8b75a; --warnbg:#3a2f17;
+      --bad:#f08a80; --badbg:#3d1f1c; --code:#26302a; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+  main{max-width:960px;margin:0 auto;padding:40px 20px 80px}
+  h1{font-size:30px;margin:0 0 4px}
+  h2{font-size:21px;margin:44px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:17px;margin:0 0 6px}
+  p.sub{color:var(--muted);margin:0 0 24px}
+  code{font-family:Consolas,"Cascadia Code",monospace;font-size:.9em;background:var(--code);padding:1px 5px;border-radius:4px}
+  .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:24px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat b{display:block;font-size:28px;line-height:1.1}
+  .stat span{color:var(--muted);font-size:14px}
+  .stat.bad b{color:var(--bad)} .stat.warn b{color:var(--warn)} .stat.ok b{color:var(--ok)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--green);color:#fff;font-weight:600}
+  @media (prefers-color-scheme: dark){ th{color:#10241a} }
+  tr:last-child td{border-bottom:0}
+  .pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .pill.ok{background:var(--okbg);color:var(--ok)}
+  .pill.warn{background:var(--warnbg);color:var(--warn)}
+  .pill.bad{background:var(--badbg);color:var(--bad)}
+  .item{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+  .item.bad{border-left-color:var(--bad)} .item.warn{border-left-color:var(--warn)} .item.ok{border-left-color:var(--ok)}
+  .item .where{color:var(--muted);font-size:14px;margin:0 0 8px}
+  .item p{margin:6px 0}
+  .hint{background:var(--code);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px}
+  .hint b{color:var(--green)}
+  ul.typos{columns:2;column-gap:28px;margin:8px 0;padding-left:20px}
+  @media (max-width:640px){ ul.typos{columns:1} }
+  footer{margin-top:48px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Revisão · Sistema de Biblioteca</h1>
+  <p class="sub">Comparação do projeto <code>atividade-final/biblioteca</code> com o PDF da Atividade Avaliativa Final (ALP II + LPV I, 50 pts) · 02/12/2026 · <b>atualizado:</b> estrutura Contexto/Leitor, matrícula duplicada e livro pelo Id no empréstimo, campos somente leitura, 0 avisos no build, nomes, textos, código sobrando, contadores, data no grid e matrícula como texto</p>
+
+  <div class="summary">
+    <div class="stat ok"><b>Compila</b><span>0 erros · 0 avisos</span></div>
+    <div class="stat ok"><b>0</b><span>requisitos do PDF faltando</span></div>
+    <div class="stat bad"><b>1</b><span>bug que pode travar ou gravar dado errado</span></div>
+    <div class="stat warn"><b>1</b><span>ajuste pendente (commit)</span></div>
+  </div>
+
+  <p>No geral o trabalho está <b>bem encaminhado</b>: os 6 módulos existem, livros e empréstimos usam lista de tuplas, a classe estática de contexto existe, o estoque é descontado do jeito certo (copiar → alterar → devolver, como no slide 19) e as listagens têm os dois filtros. O que falta é principalmente <b>validação</b>.</p>
+
+  <!-- ================= CHECKLIST ================= -->
+  <h2>Checklist do PDF, item por item</h2>
+  <table>
+    <tr><th style="width:24%">Módulo (pontos)</th><th>Requisito</th><th style="width:120px">Situação</th></tr>
+    <tr><td rowspan="3">Estrutura</td><td>Pasta <b>Contexto</b> com classe estática guardando as listas</td><td><span class="pill ok">OK</span><br><small>corrigido</small></td></tr>
+    <tr><td>Leitores com <b>classe Leitor</b> + lista</td><td><span class="pill ok">OK</span><br><small>corrigido</small></td></tr>
+    <tr><td>Livros e empréstimos em <b>listas de tuplas</b></td><td><span class="pill ok">OK</span></td></tr>
+
+    <tr><td rowspan="2">Cadastro de Leitores (5)</td><td>Nome, Matrícula, Curso, Telefone</td><td><span class="pill ok">OK</span></td></tr>
+    <tr><td><b>Não permitir duas matrículas iguais</b></td><td><span class="pill ok">OK</span><br><small>corrigido</small></td></tr>
+
+    <tr><td>Cadastro de Livros (5)</td><td>Título, Autor, Gênero, Quantidade</td><td><span class="pill ok">OK</span><br><small>sem validação de número</small></td></tr>
+
+    <tr><td rowspan="11">Registrar Empréstimo (20)</td><td>Leitor por ComboBox</td><td><span class="pill ok">OK</span></td></tr>
+    <tr><td>Matrícula vinculada automaticamente ao escolher o leitor</td><td><span class="pill ok">OK</span></td></tr>
+    <tr><td>Livro por ComboBox</td><td><span class="pill ok">OK</span></td></tr>
+    <tr><td>Mostrar título, autor, gênero e exemplares do livro</td><td><span class="pill ok">OK</span></td></tr>
+    <tr><td>Só entra no empréstimo pelo botão <b>Adicionar (+)</b>, exibido em DataGridView</td><td><span class="pill ok">OK</span></td></tr>
+    <tr><td>Código sequencial automático</td><td><span class="pill ok">OK</span></td></tr>
+    <tr><td>Data atual + devolução em 7 dias</td><td><span class="pill ok">OK</span><br><small>grid em dd/MM/yyyy</small></td></tr>
+    <tr><td>Bloquear livro com 0 exemplares</td><td><span class="pill ok">OK</span></td></tr>
+    <tr><td>Mesmo livro não pode entrar 2× no empréstimo</td><td><span class="pill ok">OK</span><br><small>compara pelo Id</small></td></tr>
+    <tr><td>Máximo de 3 livros</td><td><span class="pill ok">OK</span></td></tr>
+    <tr><td>Só conclui no <b>Salvar</b>; desconta 1 exemplar de cada livro</td><td><span class="pill ok">OK</span><br><small>desconta pelo Id</small></td></tr>
+
+    <tr><td rowspan="2">Consulta de Leitores (10)</td><td>ComboBox mostrando Nome, Matrícula, Curso, Telefone</td><td><span class="pill ok">OK</span></td></tr>
+    <tr><td>Total de livros já emprestados (calculado da lista)</td><td><span class="pill ok">OK</span></td></tr>
+
+    <tr><td>Listar Livros (5)</td><td>Tabela + 2 filtros (Título, Gênero)</td><td><span class="pill ok">OK</span><br><small>ainda não commitado</small></td></tr>
+    <tr><td>Listar Empréstimos (5)</td><td>Tabela + 2 filtros (Código, Matrícula)</td><td><span class="pill ok">OK</span><br><small>ainda não commitado</small></td></tr>
+    <tr><td>Menu principal</td><td>6 botões + nome dos autores</td><td><span class="pill ok">OK</span></td></tr>
+  </table>
+
+  <!-- ================= FALTANDO ================= -->
+  <h2>✅ Requisitos do PDF</h2>
+
+  <div class="item ok">
+    <h3>1. Matrícula duplicada <span class="pill ok">Feito</span></h3>
+    <p class="where"><code>Formularios/FormCadastroLeitores.cs:23-24</code> · <code>btSalvar_Click</code></p>
+    <p>A matrícula é convertida para <code>int</code> antes da verificação com <code>Any</code>, então <code>0123</code> também é bloqueada quando <code>123</code> já existe. Falta só testar rodando: <code>123</code> → <code>123</code>, <code>123</code> → <code>0123</code>, <code>123</code> → <code>123 </code> (com espaço).</p>
+    <p>O aviso já mostra “Matrícula repetida!” com o ícone <code>Warning</code>.</p>
+  </div>
+
+  <!-- ================= BUGS ================= -->
+  <h2>🐞 Erros encontrados</h2>
+
+  <div class="item ok">
+    <h3>2. Campos de “só mostrar” como somente leitura <span class="pill ok">Feito</span></h3>
+    <p class="where"><code>FormCadastroEmprestimos.Designer.cs</code> e <code>FormConsultarLeitores.Designer.cs</code></p>
+    <p><code>ReadOnly = True</code> nos 7 campos de exibição do Registrar Empréstimo (Título, Autor, Gênero, Exemplares, Matrícula e as duas datas) e nos 5 do Consultar Leitores. Os ComboBox de leitor e de livro estão com <code>DropDownStyle = DropDownList</code>, então o usuário só escolhe da lista. Com isso, ninguém consegue mais gravar uma matrícula ou um título digitados à mão.</p>
+    <p>Falta testar rodando: tentar digitar no Título, na Matrícula e dentro dos ComboBox não deve funcionar.</p>
+  </div>
+
+  <div class="item bad">
+    <h3>3. <code>Convert.ToInt32</code> sem validação fecha o programa</h3>
+    <p class="where"><code>FormCadastroLivros.cs</code> (quantidade) · <code>FormCadastroLeitores.cs</code> (campos vazios)</p>
+    <p><b>Cadastrar Livro:</b> clicar em Salvar com a quantidade vazia, ou com “abc”, dá <code>FormatException</code> e o programa fecha. Também dá para cadastrar quantidade negativa e título vazio.</p>
+    <p><b>Cadastrar Leitor:</b> a matrícula virou texto, então não trava mais, mas um leitor com nome ou matrícula <b>vazios</b> é aceito.</p>
+    <div class="hint"><b>Caminho sem TryParse:</b> um <code>if (txtCampo.Text == "")</code> + aviso + <code>return</code> para cada campo obrigatório, no começo do Salvar. Para a quantidade, troque o TextBox por um <code>NumericUpDown</code> com <code>Minimum = 0</code> e use <code>Convert.ToInt32(numQtdDisponivel.Value)</code>.</div>
+  </div>
+
+  <div class="item ok">
+    <h3>4. Livro identificado pelo <b>Id</b> <span class="pill ok">Feito</span></h3>
+    <p class="where"><code>Contexto/ContextoBD.cs</code> e <code>FormCadastroEmprestimos.cs</code> (carrinho, Adicionar, Salvar)</p>
+    <p>As tuplas <code>carrinho</code> e <code>emprestimos</code> ganharam o campo <code>IdLivro</code>. A verificação “já foi selecionado” e o <code>FindIndex</code> do Salvar comparam pelo Id, e a checagem de “livro/leitor selecionado” passou a vir antes, para não acessar <code>livros[-1]</code>.</p>
+    <p><b>Por que existem <code>Id</code> e <code>IdLivro</code>:</b> <code>Id</code> é o código do <i>empréstimo</i> (se repete nas linhas do mesmo empréstimo) e <code>IdLivro</code> é o código do <i>livro</i> (se repete entre empréstimos diferentes). As duas listas precisam ter o mesmo formato porque o Salvar faz <code>ContextoBD.emprestimos.Add(item)</code>.</p>
+    <p>Falta testar rodando: dois livros com o mesmo título entram juntos, repetir um deles bloqueia, e cada um perde 1 exemplar ao salvar.</p>
+  </div>
+
+  <div class="item ok">
+    <h3>5. Matrícula como texto <span class="pill ok">Feito</span></h3>
+    <p class="where"><code>Models/Leitor.cs</code>, tuplas de empréstimo, Cadastro, Empréstimo, Consulta e filtro da Listar Empréstimos</p>
+    <p>A matrícula agora é <code>string</code> em todo o projeto. Não estoura mais com números grandes e mantém zeros à esquerda. Como agora é texto, <code>0123</code> e <code>123</code> contam como matrículas diferentes.</p>
+  </div>
+
+  <!-- ================= AJUSTES ================= -->
+  <h2>🔧 Ajustes de organização e acabamento</h2>
+  <p>A nota também leva em conta <i>“organização do código e correta utilização dos conceitos”</i>. Nenhum destes itens quebra o programa, mas o professor pode descontar.</p>
+
+  <div class="item ok">
+    <h3>6. Classes não usadas e avisos do build <span class="pill ok">Feito</span></h3>
+    <p><code>Livros.cs</code> e <code>Emprestimos.cs</code> foram apagadas, porque livros e empréstimos usam tuplas, como o PDF pede. Em <code>Leitor.cs</code>, <code>Nome</code>, <code>Telefone</code> e <code>Curso</code> agora começam com <code>= ""</code>. O build caiu de 9 avisos CS8618 para <b>0 avisos</b>.</p>
+  </div>
+
+  <div class="item ok">
+    <h3>7. Nomes no código <span class="pill ok">Feito</span></h3>
+    <p>A pasta se chama <b>Contexto</b> e a classe se chama <b>Leitor</b>, como o PDF pede. A propriedade virou <code>Matricula</code> e o campo da tupla virou <code>DataDevolucaoPrevista</code>, em todos os arquivos.</p>
+  </div>
+
+  <div class="item ok">
+    <h3>8. Contadores <code>contLiv</code> / <code>contLeit</code> <span class="pill ok">Feito</span></h3>
+    <p>Os contadores foram removidos. Os dois <code>SelectedIndexChanged</code> usam só <code>if (linhaSelect &gt; -1)</code>, com um <code>else</code> que limpa os campos, igual ao <code>FormConsultarLeitores</code>.</p>
+  </div>
+
+  <div class="item ok">
+    <h3>9. Data no grid do Registrar Empréstimo <span class="pill ok">Feito</span></h3>
+    <p>As datas aparecem só como <code>dd/MM/yyyy</code>, e as colunas se chamam <code>Codigo</code>, <code>Matricula</code>, <code>Titulo</code>, <code>Autor</code>, <code>Emprestimo</code> e <code>Devolucao</code>, como no protótipo.</p>
+  </div>
+
+  <div class="item ok">
+    <h3>10. Erros de digitação nas telas <span class="pill ok">Feito</span></h3>
+    <ul class="typos">
+      <li>Menu: “Menu Principal”, “Registrar Empréstimo”, “Listar Empréstimos”</li>
+      <li>Labels: Título, Gênero, Matrícula, Curso, Exemplares disponíveis</li>
+      <li>Registrar Empréstimo: “Data do empréstimo”, “Matrícula do leitor”</li>
+      <li>Mensagens com acento: empréstimo, possível, já, disponível, está</li>
+    </ul>
+    <p>Falta conferir abrindo cada tela.</p>
+  </div>
+
+  <div class="item ok">
+    <h3>11. Código sobrando <span class="pill ok">Feito</span></h3>
+    <p>Removidos os 7 eventos vazios (<code>label2_Click</code>, <code>Form1_Load</code>, <code>FormCadastroLeitores_Load</code>, <code>FormCadastroLivros_Load</code>, <code>dgvEmprestimos_CellContentClick</code>, <code>dgvLivros_CellContentClick</code>, <code>textBox5_TextChanged</code>), junto com a ligação de cada um no <code>.Designer.cs</code>. Os <code>using</code> sem uso saíram de todos os arquivos.</p>
+  </div>
+
+  <div class="item warn">
+    <h3>12. Mudanças sem commit</h3>
+    <p>Os filtros em <code>FormListarLivros</code> e <code>FormListarEmprestimos</code> e a renomeação de <code>Contexto</code>/<code>Leitor</code> o bloqueio de matrícula duplicada, o <code>IdLivro</code> no empréstimo, os campos somente leitura, a remoção das classes não usadas, a limpeza de nomes, textos e código sobrando, a matrícula como texto, a remoção dos contadores e o formato de data ainda não foram commitados no git. Faça o commit para não perder.</p>
+  </div>
+
+  <!-- ================= ORDEM ================= -->
+  <h2>Ordem sugerida</h2>
+  <table>
+    <tr><th style="width:44px">#</th><th>O quê</th><th style="width:140px">Por quê</th></tr>
+    <tr><td>1</td><td>Commitar o que já está pronto</td><td>segurança</td></tr>
+    <tr><td>2</td><td><s>Bloquear matrícula duplicada (item 1)</s> <span class="pill ok">Feito</span></td><td>requisito explícito</td></tr>
+    <tr><td>3</td><td><s>ReadOnly nos campos + ComboBox só de escolha (item 2)</s> <span class="pill ok">Feito</span></td><td>evita travar na apresentação</td></tr>
+    <tr><td>4</td><td>TryParse e campos vazios (item 3)</td><td>evita travar na apresentação</td></tr>
+    <tr><td>5</td><td><s>Id do livro no empréstimo (item 4)</s> <span class="pill ok">Feito</span></td><td>módulo de 20 pts</td></tr>
+    <tr><td>6</td><td><s>Apagar classes não usadas, corrigir nomes e textos, remover código sobrando (6, 7, 10, 11)</s> <span class="pill ok">Feito</span></td><td>organização</td></tr>
+    <tr><td>7</td><td><s>Contadores, formato de data, matrícula como texto (5, 8, 9)</s> <span class="pill ok">Feito</span></td><td>acabamento</td></tr>
+  </table>
+
+  <h2>Roteiro de teste antes de entregar</h2>
+  <ol>
+    <li>Cadastre 2 leitores; tente um 3º com matrícula repetida → deve bloquear.</li>
+    <li>Clique Salvar com campos vazios / letras na quantidade → aviso, sem travar.</li>
+    <li>Cadastre 3 livros, um com quantidade <b>1</b> e outro com <b>0</b>.</li>
+    <li>Empréstimo: tente o livro com 0 → bloqueia. Adicione o mesmo livro 2× → bloqueia. Tente um 4º livro → bloqueia.</li>
+    <li>Salve; confira na Listar Livros que cada livro caiu 1 exemplar. O livro que tinha 1 agora está com 0 e não pode mais ser emprestado.</li>
+    <li>Faça um 2º empréstimo → o código deve ser <b>2</b>.</li>
+    <li>Consultar Leitor: o total precisa bater com a quantidade de livros (não de empréstimos) daquele leitor.</li>
+    <li>Listar Empréstimos: filtre por matrícula, por código e pelos dois juntos.</li>
+  </ol>
+
+  <footer>As pistas indicam o caminho sem entregar o código pronto, para vocês conseguirem explicar cada parte na apresentação.</footer>
+</main>
+</body>
+</html>

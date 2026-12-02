@@ -71,7 +71,7 @@
             label4.Name = "label4";
             label4.Size = new Size(96, 25);
             label4.TabIndex = 25;
-            label4.Text = "Matricula:";
+            label4.Text = "Matrícula:";
             // 
             // txtMatricula
             // 
@@ -119,7 +119,7 @@
             label5.Name = "label5";
             label5.Size = new Size(57, 25);
             label5.TabIndex = 29;
-            label5.Text = "Curo:";
+            label5.Text = "Curso:";
             // 
             // txtCurso
             // 
@@ -168,7 +168,6 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "FormCadastroLeitores";
             Text = "CadastroLeitores";
-            Load += FormCadastroLeitores_Load;
             ResumeLayout(false);
             PerformLayout();
         }

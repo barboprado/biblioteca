@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using biblioteca.contexto;
+﻿using biblioteca.Contexto;
 
 namespace biblioteca.Formularios
 {
@@ -19,8 +12,8 @@ namespace biblioteca.Formularios
 
         private void btFiltrar_Click(object sender, EventArgs e)
         {
-            string titulo = txtTitulo.Text.ToLower();
-            string genero = txtGenero.Text.ToLower();
+            string titulo = txtTitulo.Text.Trim().ToLower();
+            string genero = txtGenero.Text.Trim().ToLower();
 
             dgvLivros.DataSource = ContextoBD.livros.Where(x => x.Titulo.ToLower().Contains(titulo) &&
                                                                 x.Genero.ToLower().Contains(genero))
